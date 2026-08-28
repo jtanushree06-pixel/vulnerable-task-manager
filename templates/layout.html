@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head>
+  <title>VulnTaskManager</title>
+  <style>
+    body { font-family: sans-serif; max-width: 700px; margin: 40px auto; }
+    nav a { margin-right: 12px; }
+    .flash { background: #fee; padding: 8px; margin-bottom: 10px; }
+    .comment { border-top: 1px solid #ddd; padding: 6px 0; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('upload_avatar') }}">Profile Picture</a>
+    <a href="{{ url_for('logout') }}">Logout</a>
+  </nav>
+  <hr>
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      {% for m in messages %}<div class="flash">{{ m }}</div>{% endfor %}
+    {% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</body>
+</html>

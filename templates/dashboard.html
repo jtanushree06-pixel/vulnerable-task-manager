@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+{% block content %}
+  <h2>Welcome, {{ user['username'] }}</h2>
+
+  <form method="get">
+    <input name="q" placeholder="Search tasks..." value="{{ request.args.get('q','') }}">
+    <button type="submit">Search</button>
+  </form>
+
+  <h3>New Task</h3>
+  <form method="post" action="{{ url_for('create_task') }}">
+    <input name="title" placeholder="Title" required><br><br>
+    <textarea name="description" placeholder="Description" required></textarea><br><br>
+    <button type="submit">Create</button>
+  </form>
+
+  <h3>Your Tasks</h3>
+  <ul>
+  {% for t in tasks %}
+    <li><a href="{{ url_for('view_task', task_id=t['id']) }}">{{ t['title'] }}</a> (id: {{ t['id'] }})</li>
+  {% endfor %}
+  </ul>
+{% endblock %}
